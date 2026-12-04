@@ -19,7 +19,7 @@ import altair as alt
 import numpy as np
 import pandas as pd
 
-from chart_style import BIKE_COLOR, T_COLOR
+from chart_style import AWAY_COLOR, MIXED_COLOR, NEAR_COLOR, save_chart
 
 trips = pd.read_csv("clean/trips_2025_sample.csv")
 stations = pd.read_csv("clean/stations.csv")
@@ -78,7 +78,7 @@ base = alt.Chart(counts).transform_filter(
 
 bars = base.mark_bar(stroke="white", strokeWidth=2, height=38).encode(
     color=alt.Color("trip_type:N", title="Trip type", sort=TYPES,
-                    scale=alt.Scale(domain=TYPES, range=[T_COLOR, "#9A9A9A", BIKE_COLOR]),
+                    scale=alt.Scale(domain=TYPES, range=[NEAR_COLOR, MIXED_COLOR, AWAY_COLOR]),
                     legend=alt.Legend(orient="top")),
     opacity=alt.condition(pick, alt.value(1), alt.value(0.25)),
     tooltip=[alt.Tooltip("rider_type:N", title="Riders"),
@@ -122,6 +122,6 @@ chart = alt.layer(bars, labels, chance_tick, chance_label).properties(
                               "to highlight it (double-click to reset). Use the buttons below to pick days."]),
 )
 
-chart.save("trip_types.html")
+save_chart(chart, "trip_types.html")
 print(f"Saved trip_types.html ({len(trips):,} trips)")
 print(trips["trip_type"].value_counts(normalize=True).round(3).to_string())

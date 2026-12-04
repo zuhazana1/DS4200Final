@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart 8: where bike trips go</title>
+<!--
+  Chart 8 (D3): origin-destination heat map of Bluebikes trips between the 15 busiest
+  Boston/Cambridge neighborhoods. Data: od_data.js, made by build_od_data.py.
+  Same fonts and colors as chart_style.py (titles 16px #333, subtitles 12px #666).
+-->
+<style>
+  body { margin: 0; padding: 8px 4px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #333333; background: #fff; }
+  .title { font-size: 16px; font-weight: bold; margin: 0 0 2px; }
+  .subtitle { font-size: 12px; color: #666666; margin: 0; line-height: 1.45; }
+  .controls { font-size: 13px; margin: 10px 0 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+  .controls b { margin-right: 2px; }
+  .controls label { cursor: pointer; }
+  .controls input { accent-color: #0B63B5; }
+  svg text { font-family: inherit; }
+  .tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid #ccc; border-radius: 4px;
+         padding: 6px 9px; font-size: 12px; line-height: 1.45; box-shadow: 0 2px 6px rgba(0,0,0,.12); opacity: 0; max-width: 260px; }
+  .tip b { font-size: 12px; }
+</style>
+</head>
+<body>
+<p class="title">Bikes tie the T-poor parts of the city to their T-rich neighbors</p>
+<p class="subtitle">Where trips from each neighborhood end, as a share of that neighborhood's trips (2025 sample, 15 busiest neighborhoods).
+Rows run from the most T-connected neighborhoods (top) to the least (bottom). Green bars: share of a neighborhood's trips that start within 400 m of a T stop.</p>
+<p class="subtitle">How to use: hover a cell for the numbers; its row and column light up. Use the buttons to switch between rider types.</p>
+<div class="controls" id="controls"><b>Riders:</b></div>
+<div id="chart"></div>
+<div class="tip" id="tip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="od_data.js"></script>
+<script>
+{
+  const NEAR_COLOR = "#009E73", REF_COLOR = "#333333", MUTED = "#666666", GRID = "#E6E6E6";
+  const RIDERS = ["All riders", "Members", "Casual riders"];
+  const order = OD_DATA.order;
+  let rider = "All riders";
+
+  // radio buttons
+  const controls = d3.select("#controls");
+  RIDERS.forEach(r => {
+    const lab = controls.append("label");
+    lab.append("input").attr("type", "radio").attr("name", "rider").attr("value", r)
+      .property("checked", r === rider)
+      .on("change", () => { rider = r; draw(); });
+    lab.append("span").text(" " + r);
+  });
+
+  const tip = d3.select("#tip");
+  const color = d3.scaleSequential(d3.interpolateBlues).domain([0, 0.3]).clamp(true);
+  const pct = d3.format(".0%");
+
+  function draw() {
+    const width = Math.max(620, Math.min(900, document.getElementById("chart").clientWidth || 860));
+    const left = 230, top = 118, legendH = 70;
+    const cell = Math.floor((width - left - 70) / order.length);
+    const size = cell * order.length;
+    const height = top + size + legendH;
+    const cells = OD_DATA.cells.filter(d => d.rider === rider);
+
+    const x = d3.scaleBand().domain(order).range([0, size]);
+    const y = d3.scaleBand().domain(order).range([0, size]);
+
+    d3.select("#chart").selectAll("*").remove();
+    const svg = d3.select("#chart").append("svg").attr("width", width).attr("height", height)
+      .attr("role", "img").attr("aria-label", "Heat map of bike trips between neighborhoods");
+    const g = svg.append("g").attr("transform", `translate(${left},${top})`);
+
+    // cells
+    g.selectAll("rect.cell").data(cells).join("rect")
+      .attr("class", "cell")
+      .attr("x", d => x(d.to) + 1).attr("y", d => y(d.from) + 1)
+      .attr("width", cell - 2).attr("height", cell - 2).attr("rx", 2)
+      .attr("fill", d => d.trips === 0 ? "#F4F4F4" : color(d.share))
+      .on("pointerenter", (e, d) => focus(d))
+      .on("pointermove", e => tip.style("left", (e.clientX + 14) + "px").style("top", (e.clientY + 14) + "px"))
+      .on("pointerleave", () => focus(null));
+
+    // diagonal: trips that stay in their own neighborhood
+    g.selectAll("rect.diag").data(order).join("rect")
+      .attr("class", "diag").attr("x", d => x(d) + 0.5).attr("y", d => y(d) + 0.5)
+      .attr("width", cell - 1).attr("height", cell - 1).attr("fill", "none")
+      .attr("stroke", REF_COLOR).attr("stroke-width", 1.2).attr("pointer-events", "none");
+
+    // divider between mostly-near and mostly-away neighborhoods (50% of trips start near the T)
+    const split = order.findIndex(n => OD_DATA.near_share[n] < 0.5);
+    if (split > 0) {
+      g.append("line").attr("x1", -left + 10).attr("x2", size).attr("y1", split * cell).attr("y2", split * cell)
+        .attr("stroke", REF_COLOR).attr("stroke-dasharray", "4 4");
+      g.append("line").attr("y1", -top + 26).attr("y2", size).attr("x1", split * cell).attr("x2", split * cell)
+        .attr("stroke", REF_COLOR).attr("stroke-dasharray", "4 4").attr("opacity", 0.5);
+    }
+
+    // row labels with the near-T share bar
+    const rows = g.selectAll("g.row").data(order).join("g").attr("class", "row")
+      .attr("transform", d => `translate(0,${y(d)})`);
+    rows.append("text").attr("x", -64).attr("y", cell / 2).attr("dy", "0.35em").attr("text-anchor", "end")
+      .attr("font-size", 12).attr("fill", REF_COLOR).text(d => d);
+    rows.append("rect").attr("x", -58).attr("y", cell / 2 - 5).attr("width", 50).attr("height", 10)
+      .attr("fill", "#F0F0F0").attr("rx", 2);
+    rows.append("rect").attr("x", -58).attr("y", cell / 2 - 5).attr("height", 10).attr("rx", 2)
+      .attr("width", d => 50 * OD_DATA.near_share[d]).attr("fill", NEAR_COLOR);
+
+    // column labels
+    g.selectAll("text.col").data(order).join("text").attr("class", "col")
+      .attr("transform", d => `translate(${x(d) + cell / 2},-8) rotate(-45)`)
+      .attr("font-size", 12).attr("fill", REF_COLOR).text(d => d);
+
+    // axis titles
+    g.append("text").attr("x", -64).attr("y", -10).attr("text-anchor", "end").attr("font-size", 12)
+      .attr("fill", MUTED).text("Trip starts in");
+    svg.append("text").attr("x", left + size).attr("y", 14).attr("text-anchor", "end")
+      .attr("font-size", 12).attr("fill", MUTED).text("Trip ends in");
+
+    // color legend
+    const lg = svg.append("g").attr("transform", `translate(14,${top + size + 20})`);
+    const lw = Math.min(240, size);
+    const grad = svg.append("defs").append("linearGradient").attr("id", "od-grad");
+    d3.range(0, 1.01, 0.1).forEach(t => grad.append("stop").attr("offset", t).attr("stop-color", color(t * 0.3)));
+    lg.append("rect").attr("width", lw).attr("height", 10).attr("fill", "url(#od-grad)");
+    const ls = d3.scaleLinear().domain([0, 0.3]).range([0, lw]);
+    lg.append("g").attr("transform", "translate(0,10)")
+      .call(d3.axisBottom(ls).tickValues([0, 0.1, 0.2, 0.3]).tickFormat(v => v === 0.3 ? "30%+" : pct(v)).tickSize(4))
+      .call(a => a.select(".domain").remove())
+      .call(a => a.selectAll("text").attr("fill", MUTED).attr("font-size", 11));
+    lg.append("text").attr("x", lw + 12).attr("y", 9).attr("font-size", 11).attr("fill", MUTED)
+      .text("Share of the row's trips");
+    lg.append("text").attr("x", 0).attr("y", 46).attr("font-size", 11).attr("fill", MUTED)
+      .text("Outlined: trips that stay in their neighborhood. Below the dashed line: under half of trips start near the T.");
+
+    function focus(d) {
+      g.selectAll("rect.cell").attr("opacity", c => !d || c.from === d.from || c.to === d.to ? 1 : 0.35);
+      rows.selectAll("text").attr("font-weight", n => d && n === d.from ? "bold" : "normal");
+      g.selectAll("text.col").attr("font-weight", n => d && n === d.to ? "bold" : "normal");
+      if (!d) { tip.style("opacity", 0); return; }
+      const same = d.from === d.to;
+      tip.style("opacity", 1).html(
+        `<b>${same ? "Stays in " + d.from : d.from + " → " + d.to}</b><br>` +
+        `${pct(d.share)} of ${d.from}'s trips (${d.trips} trips)<br>` +
+        `<span style="color:${MUTED}">${pct(OD_DATA.near_share[d.from])} of ${d.from}'s trips start near the T</span>`);
+    }
+  }
+
+  draw();
+  let t;
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 150); });
+}
+</script>
+</body>
+</html>

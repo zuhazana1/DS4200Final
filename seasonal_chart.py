@@ -17,7 +17,7 @@ Output: seasonal_trends.html (open it in a browser)
 import altair as alt
 import pandas as pd
 
-from chart_style import BIKE_COLOR, T_COLOR
+from chart_style import AWAY_COLOR, NEAR_COLOR, save_chart
 
 monthly = pd.read_csv("clean/monthly_near_away.csv")
 monthly["rider_type"] = monthly["rider_type"].map({"Member": "Members", "Casual": "Casual riders"})
@@ -47,7 +47,7 @@ x = alt.X("month_num:Q", title=None, scale=alt.Scale(domain=[0.5, 12.5], nice=Fa
           axis=alt.Axis(values=list(range(1, 13)), labelExpr=MONTH_LABEL, grid=False))
 y = alt.Y("per_station:Q", title="Average trips per station")
 color = alt.Color("group:N", title="Start station",
-                  scale=alt.Scale(domain=GROUPS, range=[T_COLOR, BIKE_COLOR]),
+                  scale=alt.Scale(domain=GROUPS, range=[NEAR_COLOR, AWAY_COLOR]),
                   legend=alt.Legend(orient="top", symbolType="stroke", symbolStrokeWidth=2,
                                     labelLimit=300))
 
@@ -123,7 +123,7 @@ picked = near_share(alt.Chart(monthly).transform_filter(brush))
 track = alt.Chart(pd.DataFrame({"rider_type": RIDERS, "share": 1})).mark_bar(
     color="#F0F0F0", height=22, cornerRadiusEnd=4).encode(y=y_rider, x=x_share)
 
-bars = picked.mark_bar(color=T_COLOR, height=22, cornerRadiusEnd=4).encode(
+bars = picked.mark_bar(color=NEAR_COLOR, height=22, cornerRadiusEnd=4).encode(
     y=y_rider, x=x_share,
     tooltip=[alt.Tooltip("rider_type:N", title="Riders"),
              alt.Tooltip("share:Q", title="Start near the T (picked months)", format=".1%"),
@@ -145,7 +145,7 @@ year_tick = near_share(alt.Chart(monthly)).mark_tick(
 bottom = alt.layer(track, bars, bar_labels, year_tick).properties(
     width=600, height=130,
     title=alt.Title("Share of trips that start near the T, in the months you pick",
-                    subtitle="Orange bar: picked months (all months if nothing is picked). "
+                    subtitle="Green bar: picked months (all months if nothing is picked). "
                              "Black tick: the whole year.",
                     fontSize=13),
 )
@@ -158,5 +158,5 @@ chart = alt.vconcat(top, bottom, spacing=30).properties(
                               "All 4.06 million 2025 trips starting in Boston or Cambridge."]),
 )
 
-chart.save("seasonal_trends.html")
+save_chart(chart, "seasonal_trends.html")
 print(f"Saved seasonal_trends.html ({monthly.loc[monthly['rider_type'] == 'All riders', 'trips'].sum():,} trips)")

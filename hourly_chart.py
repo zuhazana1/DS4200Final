@@ -14,7 +14,7 @@ Output: hourly_usage.html (open it in a browser)
 import altair as alt
 import pandas as pd
 
-from chart_style import BIKE_COLOR, T_COLOR
+from chart_style import BIKE_COLOR, T_COLOR, save_chart
 
 hourly = pd.read_csv("clean/system_hourly.csv")
 hourly["hour_label"] = [f"{h % 12 or 12} {'AM' if h < 12 else 'PM'}" for h in hourly["hour"]]
@@ -68,8 +68,9 @@ chart = alt.layer(rule, lines, points, labels, data=hourly).properties(
                     subtitle=["Share of each system's own activity by hour: Bluebikes trips started "
                               "and T fare-gate entries.",
                               "The T starts earlier in the morning; Bluebikes stay busier in the "
-                              "evening and late on weekend nights. Hover for values."]),
+                              "evening and late on weekend nights.",
+                              "How to use: hover anywhere on a panel to see both systems at that hour."]),
 )
 
-chart.save("hourly_usage.html")
+save_chart(chart, "hourly_usage.html")
 print(f"Saved hourly_usage.html ({len(hourly)} rows)")
