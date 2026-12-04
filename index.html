@@ -7,16 +7,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!--
-  HOW TO EDIT THIS PAGE
-  - Each chart has a comment box like "CHART 4 (SungBin Lee)" right above it (search for CHART 4). Change the text between
-    <h3>...</h3> (the chart's question) and <p class="takeaway">...</p> (the paragraph under the chart).
-  - <b>...</b> makes text bold. Keep the first sentence of each paragraph bold: it is the finding.
-  - Colors and fonts are in styles.css. The chart files (station_map.html, ...) come from our Python scripts.
--->
 
-
-<!-- ================= TOP MENU (the chapter line) ================= -->
 <nav class="nav" aria-label="Chapters">
   <div class="wrap">
     <a class="brand" href="#top">Bluebikes and the T</a>
@@ -28,7 +19,6 @@
   </div>
 </nav>
 
-<!-- ================= TOP OF THE PAGE: title, the question, three numbers, station map ================= -->
 <header class="hero" id="top">
   <div class="wrap grid">
     <div>
@@ -54,7 +44,6 @@
   </div>
 </header>
 
-<!-- ================= THE QUESTION (from our proposal) AND THE TWO REFERENCE STUDIES ================= -->
 <section class="band" id="question">
   <div class="wrap">
     <h2>Working together, or taking over?</h2>
@@ -91,7 +80,6 @@ fun on weekends?</p>
   </div>
 </section>
 
-<!-- ================= THE DATA (one paragraph: source, size, attributes) ================= -->
 <section class="band tint" id="data">
   <div class="wrap">
     <h2>The data</h2>
@@ -109,16 +97,11 @@ because the T counts station entries, not people.</p>
   </div>
 </section>
 
-<!-- ================= CHAPTER 1: WHERE (charts 1 and 3) ================= -->
 <section class="band" id="where">
   <div class="wrap">
     <div class="chapter-head"><div class="chapter-num">1</div><h2>Where do bikes and the T meet?</h2></div>
     <p class="lead">Where bikes extend the T, bike stations and T stops should share the same streets.</p>
     
-<!-- ==========================================================
-     CHART 1 (Samuel Yao) · chart file: station_map.html
-     Edit the question in <h3> and the paragraph in <p class="takeaway">.
-     ========================================================== -->
 <figure class="chart" id="chart-1">
   <figcaption class="chart-head">
     <span class="chart-meta">Chart 1 &middot; Altair map, interactive &middot; by Samuel Yao</span>
@@ -128,12 +111,7 @@ because the T counts station entries, not people.</p>
     title="Chart 1: Do bike stations cluster around T stops?"></iframe></div>
   <p class="takeaway"><b>Most bike trips start within a 5-minute walk of the T.</b> Green stations sit within 400 m of a stop and start 57% of all trips. The busiest ones run along the Green Line through Back Bay and Fenway and the Red Line at Kendall, Central and Harvard. Circles are sized by trips started in our sample, and black diamonds are T stations. The exception is MIT's campus: three of the five busiest stations in the city sit more than 400 m from a stop, a place where bikes work on their own. <b>Where you ride matters far more than when.</b> Pick a region: 68% of Boston trips start near the T, but only 39% of Cambridge trips. Pick the days: weekdays (58%) and weekends (56%) barely differ. We map only Boston and Cambridge because together they hold 79 of the 127 subway and light rail stations and 442 Bluebikes stations, and both publish the neighborhood boundaries we use to place every station.</p>
 </figure>
-<!-- end of chart 1 -->
     
-<!-- ==========================================================
-     CHART 3 (Yoni Becker) · chart file: neighborhood_map.html
-     Edit the question in <h3> and the paragraph in <p class="takeaway">.
-     ========================================================== -->
 <figure class="chart" id="chart-3">
   <figcaption class="chart-head">
     <span class="chart-meta">Chart 3 &middot; Altair map, interactive &middot; by Yoni Becker</span>
@@ -143,20 +121,14 @@ because the T counts station entries, not people.</p>
     title="Chart 3: Which neighborhoods ride from the T?"></iframe></div>
   <p class="takeaway"><b>The T sets the pattern in the city's core, but not everywhere.</b> Back Bay, the West End and Downtown start 98 to 100% of their bike trips within 400 m of a stop, and Fenway 92%. Only 17% of South End trips and 9% of Cambridgeport trips start near the T, yet both neighborhoods ride a lot, and their busiest docks are away from the T. Click a neighborhood to see its busiest docks. These are places where bikes work on their own.</p>
 </figure>
-<!-- end of chart 3 -->
   </div>
 </section>
 
-<!-- ================= CHAPTER 2: HOW CLOSE (charts 4 and 5) ================= -->
 <section class="band tint" id="close">
   <div class="wrap">
     <div class="chapter-head"><div class="chapter-num">2</div><h2>How close is close enough?</h2></div>
     <p class="lead">Being near the T is one thing. Does it change how much a station gets used, and for whom?</p>
     
-<!-- ==========================================================
-     CHART 4 (SungBin Lee) · chart file: distance_bands.html
-     Edit the question in <h3> and the paragraph in <p class="takeaway">.
-     ========================================================== -->
 <figure class="chart" id="chart-4">
   <figcaption class="chart-head">
     <span class="chart-meta">Chart 4 &middot; Altair, static &middot; by SungBin Lee</span>
@@ -166,12 +138,7 @@ because the T counts station entries, not people.</p>
     title="Chart 4: How close does a station need to be?"></iframe></div>
   <p class="takeaway"><b>Stations stay busy up to about 800 m from the T, then use drops off.</b> Stations right next to a stop (0 to 200 m) start 30 trips on average in our sample, and stations 400 to 800 m away still start 24. Past that, use falls to 11 trips at 800 to 1,600 m and 3 beyond 1,600 m. So our 400 m line for "near" is not a cliff. Stations within 800 m of a stop are 74% of all stations and start 89% of trips.</p>
 </figure>
-<!-- end of chart 4 -->
     
-<!-- ==========================================================
-     CHART 5 (SungBin Lee) · chart file: distance_scatter.html
-     Edit the question in <h3> and the paragraph in <p class="takeaway">.
-     ========================================================== -->
 <figure class="chart" id="chart-5">
   <figcaption class="chart-head">
     <span class="chart-meta">Chart 5 &middot; Altair, interactive &middot; by SungBin Lee</span>
@@ -181,20 +148,14 @@ because the T counts station entries, not people.</p>
     title="Chart 5: Is the pattern the same for every station and rider?"></iframe></div>
   <p class="takeaway"><b>The farther a station is from the T, the fewer trips it starts, with a few big exceptions.</b> The trend line falls steadily with distance (a rank correlation of -0.40), but a handful of stations 600 to 800 m from a stop, mostly on MIT's campus, are among the busiest in the city. Drag across the chart to see who rides from each distance range: near the T, 27% of trips are by casual riders, against 21% farther away, so visitors lean on stations near the T even more than members do.</p>
 </figure>
-<!-- end of chart 5 -->
   </div>
 </section>
 
-<!-- ================= CHAPTER 3: WHEN (charts 2 and 6) ================= -->
 <section class="band" id="when">
   <div class="wrap">
     <div class="chapter-head"><div class="chapter-num">3</div><h2>When do people ride?</h2></div>
     <p class="lead">Commutes happen on weekdays at rush hour, all year. Fun rides happen on weekends and in summer. Timing tells us which kind of trip we are looking at.</p>
     
-<!-- ==========================================================
-     CHART 2 (Yoni Becker) · chart file: hourly_usage.html
-     Edit the question in <h3> and the paragraph in <p class="takeaway">.
-     ========================================================== -->
 <figure class="chart" id="chart-2">
   <figcaption class="chart-head">
     <span class="chart-meta">Chart 2 &middot; Altair, interactive &middot; by Yoni Becker</span>
@@ -204,12 +165,7 @@ because the T counts station entries, not people.</p>
     title="Chart 2: Do bikes and trains keep the same hours?"></iframe></div>
   <p class="takeaway"><b>Bikes keep the T's weekday rush hours.</b> Both systems have two weekday peaks: in the 8 AM hour the T gets 8.9% of its day's entries and Bluebikes 8.3% of its trips. In the evening, Bluebikes peaks higher, with 11.7% of the day's trips in the 5 PM hour against 10.4% of T entries. On weekends both curves flatten into one afternoon hump. On weekdays, bikes move in step with the T; on weekends, they work on their own.</p>
 </figure>
-<!-- end of chart 2 -->
     
-<!-- ==========================================================
-     CHART 6 (Esteban Gomez Perdomo) · chart file: seasonal_trends.html
-     Edit the question in <h3> and the paragraph in <p class="takeaway">.
-     ========================================================== -->
 <figure class="chart" id="chart-6">
   <figcaption class="chart-head">
     <span class="chart-meta">Chart 6 &middot; Altair, interactive &middot; by Esteban Gomez Perdomo</span>
@@ -219,20 +175,14 @@ because the T counts station entries, not people.</p>
     title="Chart 6: Do stations near the T hold up in winter?"></iframe></div>
   <p class="takeaway"><b>Stations near the T are busier all year, but they lose riders in winter just like the rest.</b> They start about 1.6 times as many trips per station as stations farther away, climbing from about 400 trips per station in January to almost 1,500 in September. If riders near the T mostly used bikes as a year-round link to the train, those stations would hold up better in the cold. They don't: they start 55% of trips in January and February and 58% in summer, close to 57% for the year. The season changes how much people ride, not where.</p>
 </figure>
-<!-- end of chart 6 -->
   </div>
 </section>
 
-<!-- ================= CHAPTER 4: WHICH WAY (charts 7 and 8) ================= -->
 <section class="band tint" id="way">
   <div class="wrap">
     <div class="chapter-head"><div class="chapter-num">4</div><h2>Which way do trips go?</h2></div>
     <p class="lead">The strongest test is the trip itself: does it start or end at the T, and where does it go next?</p>
     
-<!-- ==========================================================
-     CHART 7 (Esteban Gomez Perdomo) · chart file: trip_types.html
-     Edit the question in <h3> and the paragraph in <p class="takeaway">.
-     ========================================================== -->
 <figure class="chart" id="chart-7">
   <figcaption class="chart-head">
     <span class="chart-meta">Chart 7 &middot; Altair, interactive &middot; by Esteban Gomez Perdomo</span>
@@ -242,26 +192,28 @@ because the T counts station entries, not people.</p>
     title="Chart 7: Do trips link the T to places it doesn't reach?"></iframe></div>
   <p class="takeaway"><b>Almost half of all trips link the T to a place it doesn't reach.</b> 47% of trips have one end within 400 m of a stop and the other end farther away, and only 19% stay away from the T at both ends. Trips between two stations near the T (34%) are no more common than chance predicts (33%), so we see no sign of bikes replacing short train rides; casual riders are the one group slightly above chance (41% against 38%). The pattern is almost the same on weekdays and weekends.</p>
 </figure>
-<!-- end of chart 7 -->
     
-<!-- ==========================================================
-     CHART 8 (Samuel Yao) · chart file: od_heatmap.html
-     Edit the question in <h3> and the paragraph in <p class="takeaway">.
-     ========================================================== -->
 <figure class="chart" id="chart-8">
   <figcaption class="chart-head">
-    <span class="chart-meta">Chart 8 &middot; D3, interactive &middot; by Samuel Yao</span>
+    <span class="chart-meta">Chart 8 &middot; Tableau, interactive &middot; by Samuel Yao</span>
     <h3>Which neighborhoods do bikes connect?</h3>
   </figcaption>
-  <div class="frame"><iframe class="chart-frame" src="od_heatmap.html" style="height:910px" loading="lazy"
-    title="Chart 8: Which neighborhoods do bikes connect?"></iframe></div>
+  <div class="frame">
+    <div class='tableauPlaceholder' id='viz1796415597934' style='position: relative'><noscript><a href='#'><img alt='Where Bluebikes Trips Start and End ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200BluebikesHeatmap&#47;Sheet1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='DS4200BluebikesHeatmap&#47;Sheet1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DS4200BluebikesHeatmap&#47;Sheet1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+    <script type='text/javascript'>
+      var divElement = document.getElementById('viz1796415597934');
+      var vizElement = divElement.getElementsByTagName('object')[0];
+      vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+  </div>
   <p class="takeaway"><b>Bikes connect neighborhoods with little T service to busy T neighborhoods next door.</b> One in five trips (20%) never leaves its neighborhood: the outlined diagonal. Beyond that, the strongest links run from the South End to Back Bay (16%) and Downtown (15%), from South Boston to the Seaport (22%), and from Allston and Roxbury to Fenway (19% and 15%). That looks like bikes extending the T into the gaps between its lines, though some of these trips would happen even without the T.</p>
 </figure>
-<!-- end of chart 8 -->
   </div>
 </section>
 
-<!-- ================= THE ANSWER, HOW SURE WE ARE, RECOMMENDATIONS, NEXT STEPS ================= -->
 <section class="band" id="answer">
   <div class="wrap">
     <h2>The answer: bikes extend the T in the core and at rush hour, and work on their own elsewhere. They don't take over.</h2>
@@ -294,7 +246,6 @@ because the T counts station entries, not people.</p>
   </div>
 </div>
 
-    
 <div class="certainty">
   <h3>How sure can we be?</h3>
   <p>Our data shows where and when bike trips happen around the T. It can't prove that a rider got off a bike and onto a train:</p>
@@ -315,7 +266,6 @@ because the T counts station entries, not people.</p>
   </div>
 </section>
 
-<!-- ================= REFERENCES AND TEAM ================= -->
 <section class="band tint" id="refs">
   <div class="wrap">
     <h2>References and team</h2>
