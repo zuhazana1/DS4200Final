@@ -20,14 +20,14 @@ From the repo root, run `python -m http.server`, then open http://localhost:8000
 
 | Chart | Who | Chart file | Made by |
 |---|---|---|---|
-| 1 Station map | Samuel | station_map.html | Station map.py |
-| 2 Weekday vs weekend | Yoni | hourly_usage.html | hourly_chart.py |
-| 3 Neighborhood map | Yoni | neighborhood_map.html | neighborhood_chart_preview.py |
+| 1 Station map | Samuel Yao | station_map.html | Station map.py |
+| 2 Weekday vs weekend | Yoni Becker | hourly_usage.html | hourly_chart.py |
+| 3 Neighborhood map | Yoni Becker | neighborhood_map.html | neighborhood_chart_preview.py |
 | 4 Distance bands | SungBin Lee | distance_bands.html | distance_charts.py |
 | 5 Distance scatter | SungBin Lee | distance_scatter.html | distance_charts.py |
-| 6 Seasons | Esteban | seasonal_trends.html | seasonal_chart.py |
-| 7 Trip types | Esteban | trip_types.html | trip_type_chart.py |
-| 8 Neighborhood links (D3) | Samuel | od_heatmap.html | build_od_data.py makes od_data.js |
+| 6 Seasons | Esteban Gomez Perdomo | seasonal_trends.html | seasonal_chart.py |
+| 7 Trip types | Esteban Gomez Perdomo | trip_types.html | trip_type_chart.py |
+| 8 Neighborhood links (D3) | Samuel Yao | od_heatmap.html | build_od_data.py makes od_data.js |
 
 ## Change a chart
 
