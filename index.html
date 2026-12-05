@@ -86,7 +86,7 @@ fun on weekends?</p>
     
 <p class="text">We combine two public datasets. The first is the 2025 <a href="https://bluebikes.com/system-data">Bluebikes trip
 history</a>: we kept trips that start in Boston or Cambridge (4.06 million) and randomly sampled 800 per month, leaving
-<b>9,600 trips with 22 attributes</b>. The second is the MBTA's 2025 gated station entries from the
+<b>9,600 trips with 22 attributes</b>. Before sampling, we dropped trips with a missing station or location and trips shorter than 1 minute or longer than 3 hours. We then placed every station in its neighborhood with the Boston and Cambridge boundary files, measured its distance to the nearest T stop, and matched each trip to that stop's entries in the same hour (1,846 trips have no matching T count, mostly at street-level Green Line stops without fare gates). The second is the MBTA's 2025 gated station entries from the
 <a href="https://mbta-massdot.opendata.arcgis.com/">MBTA Open Data Portal</a>, which counts people entering 127 T stations.
 Key attributes are rider type (member or casual), bike type, start and end station and neighborhood, hour, day and month,
 trip duration and distance, the distance from each station to the nearest T stop, and T entries at that stop. A station
