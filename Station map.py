@@ -125,6 +125,7 @@ bikes = alt.Chart(counts).transform_filter(in_filters).transform_aggregate(
     ],
 )
 
+<<<<<<< HEAD
 t_stops = alt.Chart(t).transform_filter(in_region).mark_point(
     shape="diamond", filled=True, color=REF_COLOR, size=70,
     stroke="white", strokeWidth=1, opacity=1
@@ -132,9 +133,17 @@ t_stops = alt.Chart(t).transform_filter(in_region).mark_point(
     longitude="stop_lon:Q",
     latitude="stop_lat:Q",
     tooltip=[alt.Tooltip("station_name:N", title="T station"),
+=======
+# T stations drawn like the MBTA "T" logo: a white circle with a dark ring and a bold T
+t_tooltip = [alt.Tooltip("station_name:N", title="T station"),
+>>>>>>> 10ede6dd7804fa570b5253b4d6762140a1d2af22
              alt.Tooltip("lines:N", title="Line(s)"),
-             alt.Tooltip("fare_gates:N", title="Fare gates")],
-)
+             alt.Tooltip("fare_gates:N", title="Fare gates")]
+t_base = alt.Chart(t).encode(longitude="stop_lon:Q", latitude="stop_lat:Q", tooltip=t_tooltip)
+t_ring = t_base.mark_circle(size=120, color="white", stroke=REF_COLOR, strokeWidth=1.5, opacity=1)
+t_letter = t_base.mark_text(text="T", fontSize=10, fontWeight="bold", color=REF_COLOR,
+                            baseline="middle", align="center", dy=0.5)
+t_stops = t_ring + t_letter
 
 # One line above the map: the near-T share for the current filters, so a change of
 # region or days shows up as a number, not only as a change in the circles
@@ -161,11 +170,17 @@ chart = alt.vconcat(summary, map_layers, spacing=6).add_params(
 ).properties(
     title=alt.Title("57% of Bluebikes trips start within 400 m of a T stop (2025)",
                     subtitle=["Circles: Bluebikes stations, sized by trips started in our sample. "
+<<<<<<< HEAD
                               "Black diamonds: T stations.",
                               "We map Boston and Cambridge: together they hold 79 of the 127 subway and "
                               "light rail stations and 442 Bluebikes stations.",
                               "How to use: pick a region, days and rider type with the buttons below. "
                               "Hover a circle or diamond for details."],
+=======
+                              "T logos: T stations.",
+                              "How to use: hover a circle or T logo for details. "
+                              "Use the buttons below to show members or casual riders only."],
+>>>>>>> 10ede6dd7804fa570b5253b4d6762140a1d2af22
                     anchor="start", fontSize=16),
 ).configure_view(strokeWidth=0)
 
