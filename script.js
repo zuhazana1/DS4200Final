@@ -10,7 +10,7 @@
     const st = [...HERO.st].sort((a, b) => b[3] - a[3]);
     let s = `<svg viewBox="-2 -2 ${HERO.w + 4} ${HERO.h + 4}" xmlns="http://www.w3.org/2000/svg">`;
     s += st.map(([x, y, n, t]) => `<circle cx="${x}" cy="${y}" r="${r(t)}" fill="${n ? "#009E73" : "#CC3311"}" fill-opacity=".8" stroke="#fff" stroke-width=".25"/>`).join("");
-    s += HERO.t.map(([x, y]) => `<rect x="${x - .7}" y="${y - .7}" width="1.4" height="1.4" fill="#333" transform="rotate(45 ${x} ${y})"/>`).join("");
+    s += HERO.t.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.35" fill="#fff" stroke="#333" stroke-width=".3"/><text x="${x}" y="${y}" font-size="1.9" font-weight="700" fill="#333" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif">T</text>`).join("");
     el.innerHTML = s + "</svg>";
   }
 

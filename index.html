@@ -34,11 +34,11 @@
       </div>
     </div>
     <figure style="margin:0">
-      <div class="map-fig" id="heroMap" role="img" aria-label="Map of the 442 Bluebikes stations in Boston and Cambridge, green when within 400 meters of a T stop and red otherwise, with T stations as black diamonds"></div>
+      <div class="map-fig" id="heroMap" role="img" aria-label="Map of the 442 Bluebikes stations in Boston and Cambridge, green when within 400 meters of a T stop and red otherwise, with T stations shown as T logos"></div>
       <figcaption class="legend">
         <span><i class="dot" style="background:var(--near)"></i>Station near the T (within 400 m)</span>
         <span><i class="dot" style="background:var(--away)"></i>Away from the T</span>
-        <span><i class="dia"></i>T station</span>
+        <span><i class="tlogo">T</i>T station</span>
       </figcaption>
     </figure>
   </div>
@@ -109,7 +109,7 @@ because the T counts station entries, not people.</p>
   </figcaption>
   <div class="frame"><iframe class="chart-frame" src="station_map.html" style="height:900px" loading="lazy"
     title="Chart 1: Do bike stations cluster around T stops?"></iframe></div>
-  <p class="takeaway"><b>Most bike trips start within a 5-minute walk of the T.</b> Green stations sit within 400 m of a stop and start 57% of all trips. The busiest ones run along the Green Line through Back Bay and Fenway and the Red Line at Kendall, Central and Harvard. Circles are sized by trips started in our sample, and black diamonds are T stations. The exception is MIT's campus: three of the five busiest stations in the city sit more than 400 m from a stop, a place where bikes work on their own. <b>Where you ride matters far more than when.</b> Pick a region: 68% of Boston trips start near the T, but only 39% of Cambridge trips. Pick the days: weekdays (58%) and weekends (56%) barely differ. We map only Boston and Cambridge because together they hold 79 of the 127 subway and light rail stations and 442 Bluebikes stations, and both publish the neighborhood boundaries we use to place every station.</p>
+  <p class="takeaway"><b>Most bike trips start within a 5-minute walk of the T.</b> Green stations sit within 400 m of a stop and start 57% of all trips. The busiest ones run along the Green Line through Back Bay and Fenway and the Red Line at Kendall, Central and Harvard. Circles are sized by trips started in our sample, and T logos are T stations. The exception is MIT's campus: three of the five busiest stations in the city sit more than 400 m from a stop, a place where bikes work on their own. Where you ride matters far more than when: 68% of Boston trips start near the T but only 39% of Cambridge trips, while weekdays (58%) and weekends (56%) barely differ. Use the buttons to compare members and casual riders. We map only Boston and Cambridge because together they hold 78 of the 127 subway and light rail stations and 442 Bluebikes stations, and both publish the neighborhood boundaries we use to place every station.</p>
 </figure>
     
 <figure class="chart" id="chart-3">
@@ -195,21 +195,12 @@ because the T counts station entries, not people.</p>
     
 <figure class="chart" id="chart-8">
   <figcaption class="chart-head">
-    <span class="chart-meta">Chart 8 &middot; Tableau, interactive &middot; by Samuel Yao</span>
+    <span class="chart-meta">Chart 8 &middot; D3, interactive &middot; by Samuel Yao</span>
     <h3>Which neighborhoods do bikes connect?</h3>
   </figcaption>
-  <div class="frame">
-    <div class='tableauPlaceholder' id='viz1796445170399' style='position: relative'><noscript><a href='#'><img alt='Where Bluebikes Trips Start and End ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Wh&#47;WhereBluebikesTripsStartandEnd&#47;Sheet1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='WhereBluebikesTripsStartandEnd&#47;Sheet1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Wh&#47;WhereBluebikesTripsStartandEnd&#47;Sheet1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
-    <script type='text/javascript'>
-      var divElement = document.getElementById('viz1796445170399');
-      var vizElement = divElement.getElementsByTagName('object')[0];
-      vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';
-      var scriptElement = document.createElement('script');
-      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-      vizElement.parentNode.insertBefore(scriptElement, vizElement);
-    </script>
-  </div>
-  <p class="takeaway"><b>Bikes connect neighborhoods with little T service to busy T neighborhoods next door.</b> One in five trips (20%) never leaves its neighborhood: the outlined diagonal. Beyond that, the strongest links run from the South End to Back Bay (16%) and Downtown (15%), from South Boston to the Seaport (22%), and from Allston and Roxbury to Fenway (19% and 15%). That looks like bikes extending the T into the gaps between its lines, though some of these trips would happen even without the T.</p>
+  <div class="frame"><iframe class="chart-frame" src="od_heatmap.html" style="height:910px" loading="lazy"
+    title="Chart 8: Which neighborhoods do bikes connect?"></iframe></div>
+  <p class="takeaway"><b>Bikes connect neighborhoods with little T service to busy T neighborhoods next door.</b> One in five trips (20%) never leaves its neighborhood: the outlined diagonal. Beyond that, the strongest links run from the South End to Back Bay (16%) and Downtown (15%), from South Boston to the South Boston Waterfront (22%), and from Allston and Roxbury to Fenway (19% and 15%). Hover a cell to see the numbers, and use the buttons to compare members and casual riders. That looks like bikes extending the T into the gaps between its lines, though some of these trips would happen even without the T.</p>
 </figure>
   </div>
 </section>
@@ -259,7 +250,7 @@ because the T counts station entries, not people.</p>
 </div>
 
     <div class="answer-grid">
-      <div><h3>Where new stations and lanes would help</h3><ol class="recs"><li><b>Put new stations within 800 m of a T stop first.</b> Stations up to 800 m from a stop start 24 to 30 trips each in our sample; beyond 1,600 m they start 3 (charts 4 and 5).</li><li><b>Add stations and lanes on the links between T-poor and T-rich neighborhoods.</b> Our busiest links run from the South End to Back Bay (16%) and Downtown (15%), from South Boston to the Seaport (22%), and from Allston (19%) and Roxbury (15%) to Fenway (chart 8). Keep serving places with their own pull, like MIT's campus, too. We don't have bike-lane data, so these are corridors to look at, not a lane plan.</li><li><b>Plan for March to November.</b> Stations near the T drop from 1,489 trips in September to 394 in January (chart 6), so bikes can't carry T riders through the winter. Capacity matters most in the warm months.</li></ol></div>
+      <div><h3>Where new stations and lanes would help</h3><ol class="recs"><li><b>Put new stations within 800 m of a T stop first.</b> Stations up to 800 m from a stop start 24 to 30 trips each in our sample; beyond 1,600 m they start 3 (charts 4 and 5).</li><li><b>Add stations and lanes on the links between T-poor and T-rich neighborhoods.</b> Our busiest links run from the South End to Back Bay (16%) and Downtown (15%), from South Boston to the South Boston Waterfront (22%), and from Allston (19%) and Roxbury (15%) to Fenway (chart 8). Keep serving places with their own pull, like MIT's campus, too. We don't have bike-lane data, so these are corridors to look at, not a lane plan.</li><li><b>Plan for March to November.</b> Stations near the T drop from 1,489 trips in September to 394 in January (chart 6), so bikes can't carry T riders through the winter. Capacity matters most in the warm months.</li></ol></div>
       <div><h3>What's next</h3>
         <p>Add daily weather to separate cold from snow and rain. Flag trips between two stops on the same T line, the clearest case of a bike replacing a train. Split e-bikes from classic bikes, since e-bikes make longer trips. And repeat the study before and after new stations open, like the New York study did, to move from patterns to cause and effect.</p></div>
     </div>

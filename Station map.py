@@ -96,23 +96,22 @@ bikes = alt.Chart(counts).transform_filter(
     ],
 ).add_params(rider)
 
-t_stops = alt.Chart(t).mark_point(
-    shape="diamond", filled=True, color=REF_COLOR, size=70,
-    stroke="white", strokeWidth=1, opacity=1
-).encode(
-    longitude="stop_lon:Q",
-    latitude="stop_lat:Q",
-    tooltip=[alt.Tooltip("station_name:N", title="T station"),
+# T stations drawn like the MBTA "T" logo: a white circle with a dark ring and a bold T
+t_tooltip = [alt.Tooltip("station_name:N", title="T station"),
              alt.Tooltip("lines:N", title="Line(s)"),
-             alt.Tooltip("fare_gates:N", title="Fare gates")],
-)
+             alt.Tooltip("fare_gates:N", title="Fare gates")]
+t_base = alt.Chart(t).encode(longitude="stop_lon:Q", latitude="stop_lat:Q", tooltip=t_tooltip)
+t_ring = t_base.mark_circle(size=120, color="white", stroke=REF_COLOR, strokeWidth=1.5, opacity=1)
+t_letter = t_base.mark_text(text="T", fontSize=10, fontWeight="bold", color=REF_COLOR,
+                            baseline="middle", align="center", dy=0.5)
+t_stops = t_ring + t_letter
 
 chart = alt.layer(background, bikes, t_stops).project(type="mercator").properties(
     width=650, height=650,
     title=alt.Title("57% of Bluebikes trips start within 400 m of a T stop (2025)",
                     subtitle=["Circles: Bluebikes stations, sized by trips started in our sample. "
-                              "Black diamonds: T stations.",
-                              "How to use: hover a circle or diamond for details. "
+                              "T logos: T stations.",
+                              "How to use: hover a circle or T logo for details. "
                               "Use the buttons below to show members or casual riders only."],
                     anchor="start", fontSize=16),
 ).configure_view(strokeWidth=0)
