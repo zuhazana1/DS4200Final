@@ -22,12 +22,12 @@ From the repo root, run `python -m http.server`, then open http://localhost:8000
 |---|---|---|---|
 | 1 Station map | Samuel Yao | station_map.html | Station map.py |
 | 2 Neighborhood map | Yoni Becker | neighborhood_map.html | neighborhood_chart_preview.py |
-| 3 Distance bands | SungBin Lee | distance_bands.html | distance_charts.py |
-| 4 Distance scatter | SungBin Lee | distance_scatter.html | distance_charts.py |
-| 5 Weekday vs weekend | Yoni Becker | hourly_usage.html | hourly_chart.py |
-| 6 Seasons | Esteban Gomez Perdomo | seasonal_trends.html | seasonal_chart.py |
-| 7 Trip types | Esteban Gomez Perdomo | trip_types.html | trip_type_chart.py |
-| 8 Neighborhood links (D3) | Samuel Yao | od_heatmap.html | build_od_data.py makes od_data.js |
+| 3 Trip types | Esteban Gomez Perdomo | trip_types.html | trip_type_chart.py |
+| 4 Neighborhood links (D3) | Samuel Yao | od_heatmap.html | build_od_data.py makes od_data.js |
+| 5 Distance bands | SungBin Lee | distance_bands.html | distance_charts.py |
+| 6 Distance scatter | SungBin Lee | distance_scatter.html | distance_charts.py |
+| 7 Weekday vs weekend | Yoni Becker | hourly_usage.html | hourly_chart.py |
+| 8 Seasons | Esteban Gomez Perdomo | seasonal_trends.html | seasonal_chart.py |
 
 ## Change a chart
 
@@ -38,13 +38,13 @@ shows the new version on the next refresh. No other step is needed.
 
 Set in `chart_style.py` (charts) and at the top of `styles.css` (site):
 
-- Green `#009E73`: near the T (within 400 m)
+- Blue `#0077BB`: near the T (within 400 m)
 - Red `#CC3311`: away from the T (over 400 m)
 - Gray `#9B9B9B`: in between (one end near the T)
-- Bluebikes blue `#0B63B5`: the site itself (menu, numbers, links) and Bluebikes in chart 5
-- Dark gray: the T in chart 5, T stations and reference marks
+- Bluebikes blue `#0B63B5`: the site itself (menu, numbers, links) and Bluebikes in chart 7
+- Dark gray: the T in chart 7, T stations and reference marks
 
-This green and red still look different to color-blind readers, so please keep them.
+This blue and red still look different to color-blind readers, so please keep them.
 
 ## Publish
 
