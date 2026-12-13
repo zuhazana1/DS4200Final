@@ -51,31 +51,48 @@ long = stations.melt(
 
 # ---------- chart 1 (static): average trips per station by distance band ----------
 band_table = (stations.groupby("band", observed=True)
-                      .agg(avg_trips=("trips", "mean"), stations=("trips", "size"))
+                      .agg(avg_trips=("trips", "mean"), sd=("trips", "std"),
+                           stations=("trips", "size"))
                       .reindex(BAND_LABELS).reset_index())
 band_table["side"] = ["Near"] * 2 + ["Away"] * 3          # 0-200 and 200-400 m are "near the T"
 band_table["group"] = band_table["side"].map(NEAR_AWAY)
 # two-line axis labels: the band, then how many stations are in it
 band_table["axis_label"] = band_table["band"] + "|" + band_table["stations"].astype(str) + " stations"
+# one standard deviation above and below the average; trips can't go below 0
+band_table["sd_low"] = (band_table["avg_trips"] - band_table["sd"]).clip(lower=0)
+band_table["sd_high"] = band_table["avg_trips"] + band_table["sd"]
 
 bars = alt.Chart(band_table).mark_bar(cornerRadiusEnd=3, width=56).encode(
     x=alt.X("axis_label:N", title="Distance from station to nearest T stop", sort=None,
             axis=alt.Axis(labelAngle=0, labelExpr="split(datum.label, '|')", labelPadding=6)),
     y=alt.Y("avg_trips:Q", title="Average trips started per station (sample)",
-            scale=alt.Scale(domain=[0, 35])),
+            scale=alt.Scale(domain=[0, 60])),
     color=alt.Color("group:N", title=None, scale=NEAR_AWAY_SCALE,
                     legend=alt.Legend(orient="top", labelLimit=300)),
 )
 
-labels = bars.mark_text(dy=-8, fontSize=13, fontWeight="bold", color=REF_COLOR).encode(
-    text=alt.Text("avg_trips:Q", format=".1f"), color=alt.value(REF_COLOR))
+# standard deviation: a vertical line with short caps at each end
+sd_line = alt.Chart(band_table).mark_rule(color=REF_COLOR, strokeWidth=1.5).encode(
+    x=alt.X("axis_label:N", sort=None), y="sd_low:Q", y2="sd_high:Q")
+sd_caps = alt.Chart(band_table).transform_fold(
+    ["sd_low", "sd_high"], as_=["end", "value"]
+).mark_tick(color=REF_COLOR, thickness=1.5, size=14).encode(
+    x=alt.X("axis_label:N", sort=None), y="value:Q")
 
-chart1 = (bars + labels).properties(
+# average printed just above the top of each standard deviation line
+labels = alt.Chart(band_table).mark_text(
+    dy=-8, fontSize=13, fontWeight="bold", color=REF_COLOR
+).encode(x=alt.X("axis_label:N", sort=None), y="sd_high:Q",
+         text=alt.Text("avg_trips:Q", format=".1f"))
+
+chart1 = (bars + sd_line + sd_caps + labels).properties(
     width=600, height=320,
     title=alt.Title("Station use holds up to about 800 m from the T, then drops off",
                     subtitle=["Average trips started per Bluebikes station in our 2025 sample (9,600 trips), "
                               "by distance to the nearest T stop.",
-                              "Stations more than 1,600 m away start about a tenth as many trips "
+                              "Black lines: one standard deviation above and below the average "
+                              "(stopped at 0). Stations vary a lot within each band,",
+                              "but stations more than 1,600 m away still start about a tenth as many trips "
                               "as stations right next to a stop."]),
 ).configure_view(strokeWidth=0)
 
