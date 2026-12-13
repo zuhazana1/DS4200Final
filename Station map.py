@@ -23,10 +23,11 @@ import glob
 
 import altair as alt
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 import shapely
 
-from chart_style import NEAR_AWAY, NEAR_AWAY_SCALE, NEAR_COLOR, REF_COLOR, save_chart
+from chart_style import NEAR_AWAY, NEAR_AWAY_SCALE, NEAR_COLOR, REF_COLOR, _WIDGET_CSS
 
 
 def find_file(*patterns):
@@ -93,6 +94,42 @@ days = alt.param(name="days", value="All days",
 rider = alt.param(name="rider", value="All",
                   bind=alt.binding_radio(options=["All", "Member", "Casual"],
                                          name="Rider type: "))
+# Zoom slider: zooms in toward the busiest part of the current region (drag to move around)
+zoom = alt.param(name="zoom", value=1,
+                 bind=alt.binding_range(min=1, max=5, step=0.5, name="Zoom: "))
+
+# Map center and starting scale for each region, so zoom 1 shows the whole region
+MAP_W, MAP_H = 650, 620
+
+def view(df):
+    lon_min, lon_max = df["start_lng"].min(), df["start_lng"].max()
+    lat_min, lat_max = df["start_lat"].min(), df["start_lat"].max()
+    lon_c, lat_c = (lon_min + lon_max) / 2, (lat_min + lat_max) / 2
+    x = np.radians(lon_max - lon_min)
+    y = np.log(np.tan(np.pi / 4 + np.radians(lat_max) / 2)) - np.log(np.tan(np.pi / 4 + np.radians(lat_min) / 2))
+    return [round(lon_c, 4), round(lat_c, 4)], round(0.9 * min(MAP_W / x, MAP_H / y))
+
+views = {"All": view(counts),
+         "Boston": view(counts[counts["city"] == "Boston"]),
+         "Cambridge": view(counts[counts["city"] == "Cambridge"])}
+# As you zoom in, the center moves toward the busiest area (trip-weighted center)
+def core(df):
+    w = df["trips"]
+    return [round((df["start_lng"] * w).sum() / w.sum(), 4), round((df["start_lat"] * w).sum() / w.sum(), 4)]
+
+cores = {"All": core(counts), "Boston": core(counts[counts["city"] == "Boston"]),
+         "Cambridge": core(counts[counts["city"] == "Cambridge"])}
+
+def pick(d, i):
+    return f"(region == 'Boston' ? {d['Boston'][i]} : region == 'Cambridge' ? {d['Cambridge'][i]} : {d['All'][i]})"
+
+full = {k: v[0] for k, v in views.items()}
+pan = ["pan_lon", "pan_lat"]   # how far the map has been dragged (set in the drag code below)
+center_expr = "[" + ", ".join(
+    f"{pick(full, i)} + ({pick(cores, i)} - {pick(full, i)}) * (1 - 1 / zoom) + {pan[i]}" for i in (0, 1)) + "]"
+scale_expr = (f"zoom * (region == 'Boston' ? {views['Boston'][1]} : "
+              f"region == 'Cambridge' ? {views['Cambridge'][1]} : {views['All'][1]})")
+
 in_region = "region == 'All' || datum.city == region"
 in_filters = ("(" + in_region + ") && (days == 'All days' || datum.day_type == days)"
               " && (rider == 'All' || datum.rider_type == rider)")
@@ -153,21 +190,49 @@ summary = alt.Chart(counts).transform_filter(in_filters).transform_calculate(
     x=alt.value(0), y=alt.value(12), text="label:N"
 ).properties(width=650, height=24)
 
-map_layers = alt.layer(background, bikes, t_stops).project(type="mercator").properties(
-    width=650, height=620)
+map_layers = alt.layer(background, bikes, t_stops).project(
+    type="mercator", center=alt.expr(center_expr), scale=alt.expr(scale_expr),
+    translate=[MAP_W / 2, MAP_H / 2], clipExtent=[[0, 0], [MAP_W, MAP_H]]
+).properties(width=MAP_W, height=MAP_H)
 
 chart = alt.vconcat(summary, map_layers, spacing=6).add_params(
-    region, days, rider
+    region, days, rider, zoom
 ).properties(
     title=alt.Title("57% of Bluebikes trips start within 400 m of a T stop (2025)",
                     subtitle=["Circles: Bluebikes stations, sized by trips started in our sample. "
                               "T logos: T stations.",
                               "We map Boston and Cambridge: together they hold 79 of the 127 subway and "
                               "light rail stations and 442 Bluebikes stations.",
-                              "How to use: pick a region, days and rider type with the buttons below. "
-                              "Hover a circle or T logo for details."],
+                              "How to use: pick a region, days and rider type below. Zoom with the slider and drag the map "
+                              "to move around. Hover a circle or T logo for details."],
                     anchor="start", fontSize=16),
 ).configure_view(strokeWidth=0)
 
-save_chart(chart, "station_map.html")
+# Drag to move the map when zoomed in. Vega-Lite can't listen to mouse drags on a map,
+# so these signals are added to the finished chart through vega-embed's "patch" option.
+deg = "180 / PI"
+drag = [
+    {"name": "drag_start", "value": [0, 0, 0, 0],
+     "on": [{"events": "pointerdown", "update": "[x(), y(), pan_lon, pan_lat]"}]},
+    {"name": "map_scale", "update": scale_expr},
+    {"name": "pan_lon", "value": 0,
+     "on": [{"events": "[pointerdown, window:pointerup] > window:pointermove",
+             "update": f"zoom > 1 ? drag_start[2] - (x() - drag_start[0]) / map_scale * {deg} : 0"},
+            {"events": {"signal": "region"}, "update": "0"},
+            {"events": {"signal": "zoom"}, "update": "zoom > 1 ? pan_lon : 0"}]},
+    {"name": "pan_lat", "value": 0,
+     "on": [{"events": "[pointerdown, window:pointerup] > window:pointermove",
+             "update": f"zoom > 1 ? drag_start[3] + (y() - drag_start[1]) / map_scale * {deg} "
+                       f"* cos(({pick(full, 1)}) * PI / 180) : 0"},
+            {"events": {"signal": "region"}, "update": "0"},
+            {"events": {"signal": "zoom"}, "update": "zoom > 1 ? pan_lat : 0"}]},
+]
+patch = [{"op": "add", "path": "/signals/-", "value": sig} for sig in drag]
+
+chart.save("station_map.html", embed_options={"actions": False, "patch": patch})
+with open("station_map.html", encoding="utf-8") as f:
+    html = f.read()
+with open("station_map.html", "w", encoding="utf-8") as f:
+    f.write(html.replace("</head>", "<style>#vis canvas, #vis svg { cursor: grab; }</style>\n" + _WIDGET_CSS, 1))
+print("Saved station_map.html")
 print(f"Saved station_map.html ({counts['start_station'].nunique()} Bluebikes stations, {len(t)} T stations)")
