@@ -145,7 +145,7 @@ year_tick = near_share(alt.Chart(monthly)).mark_tick(
 bottom = alt.layer(track, bars, bar_labels, year_tick).properties(
     width=600, height=130,
     title=alt.Title("Share of trips that start near the T, in the months you pick",
-                    subtitle="Green bar: picked months (all months if nothing is picked). "
+                    subtitle="Blue bar: picked months (all months if nothing is picked). "
                              "Black tick: the whole year.",
                     fontSize=13),
 )

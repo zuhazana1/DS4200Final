@@ -48,7 +48,7 @@ few_trips = alt.Chart(nbhd).transform_filter("!isValid(datum.near_share)").mark_
 shaded = alt.Chart(nbhd).transform_filter("isValid(datum.near_share)").mark_geoshape(
     stroke="white", strokeWidth=1).encode(
     color=alt.Color("near_share:Q", title="Share of trips starting near the T",
-                    scale=alt.Scale(scheme="greens", domain=[0, 1]),
+                    scale=alt.Scale(scheme="blues", domain=[0, 1]),
                     legend=alt.Legend(orient="top", format=".0%", gradientLength=200, titleLimit=300)),
     opacity=alt.condition(pick, alt.value(1), alt.value(0.35)),
     tooltip=[alt.Tooltip("name:N", title="Neighborhood"),

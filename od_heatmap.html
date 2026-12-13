@@ -26,7 +26,7 @@
 <body>
 <p class="title">Bikes tie the T-poor parts of the city to their T-rich neighbors</p>
 <p class="subtitle">Where trips from each neighborhood end, as a share of that neighborhood's trips (2025 sample, 15 busiest neighborhoods).
-Rows run from the most T-connected neighborhoods (top) to the least (bottom). Green bars: share of a neighborhood's trips that start within 400 m of a T stop.</p>
+Rows run from the most T-connected neighborhoods (top) to the least (bottom). Blue bars: share of a neighborhood's trips that start within 400 m of a T stop.</p>
 <p class="subtitle">How to use: hover a cell for the numbers; its row and column light up. Use the buttons to switch between rider types.</p>
 <div class="controls" id="controls"><b>Riders:</b></div>
 <div id="chart"></div>
@@ -36,7 +36,7 @@ Rows run from the most T-connected neighborhoods (top) to the least (bottom). Gr
 <script src="od_data.js"></script>
 <script>
 {
-  const NEAR_COLOR = "#009E73", REF_COLOR = "#333333", MUTED = "#666666", GRID = "#E6E6E6";
+  const NEAR_COLOR = "#0077BB", REF_COLOR = "#333333", MUTED = "#666666", GRID = "#E6E6E6";
   const RIDERS = ["All riders", "Members", "Casual riders"];
   const order = OD_DATA.order;
   let rider = "All riders";

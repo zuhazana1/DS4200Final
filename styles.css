@@ -2,12 +2,12 @@
    Bluebikes and the T: website styles
    Colors (same as the charts, see chart_style.py):
      --blue   Bluebikes blue, the site's main color (menu, numbers, links)
-     --near   green = a station or trip near the T (within 400 m)
+     --near   blue  = a station or trip near the T (within 400 m)
      --away   red   = a station or trip away from the T (over 400 m)
    ===================================================================== */
 :root {
   --blue: #0B63B5; --blue-dark: #084A88; --blue-soft: #F0F5FB;
-  --near: #009E73; --near-text: #00775A; --away: #CC3311; --away-text: #A82A0E;
+  --near: #0077BB; --near-text: #005A8C; --away: #CC3311; --away-text: #A82A0E;
   --mid: #9B9B9B; --ref: #333333;
   --ink: #1d2329; --muted: #5d6670; --line: #e1e6ec; --bg: #ffffff;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;

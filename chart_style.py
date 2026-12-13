@@ -18,9 +18,9 @@ TEXT_COLOR = "#333333"
 MUTED_TEXT = "#666666"
 GRID_COLOR = "#E6E6E6"
 
-# ---- one color rule for every chart: green = near the T, red = away from the T ----
-# This green and red were picked so they still look different to color-blind readers.
-NEAR_COLOR = "#009E73"     # green: stations / trips within 400 m of a T stop
+# ---- one color rule for every chart: blue = near the T, red = away from the T ----
+# This blue and red were picked so they still look different to color-blind readers.
+NEAR_COLOR = "#0077BB"     # blue: stations / trips within 400 m of a T stop
 AWAY_COLOR = "#CC3311"     # red: stations / trips more than 400 m from a T stop
 MIXED_COLOR = "#9B9B9B"    # in between (one end near the T)
 REF_COLOR = "#333333"      # reference marks: 400 m line, "by chance" ticks, T stops on the map
