@@ -18,6 +18,7 @@ from chart_style import BIKE_COLOR, T_COLOR, save_chart
 
 hourly = pd.read_csv("clean/system_hourly.csv")
 hourly["hour_label"] = [f"{h % 12 or 12} {'AM' if h < 12 else 'PM'}" for h in hourly["hour"]]
+hourly["hour_time"] = [f"2025-01-01T{h:02d}:00:00" for h in hourly["hour"]]   # for the tooltip
 
 # same 12-hour labels on the axis
 HOUR_AXIS_LABEL = ("datum.value == 0 ? '12 AM' : datum.value < 12 ? datum.value + ' AM' : "
@@ -45,10 +46,10 @@ points = base.mark_circle(size=70, opacity=1, stroke="white", strokeWidth=2).enc
 
 # one invisible rule per hour carries the hover and a tooltip with both systems
 rule = base.transform_pivot(
-    "system", value="share", groupby=["day_type", "hour", "hour_label"]
+    "system", value="share", groupby=["day_type", "hour", "hour_time"]
 ).mark_rule(color="#999999", strokeWidth=1).encode(
     opacity=alt.condition(hover, alt.value(0.7), alt.value(0)),
-    tooltip=[alt.Tooltip("hour_label:N", title="Hour starting"),
+    tooltip=[alt.Tooltip("hour_time:T", title="Hour starting", format="%-I %p"),
              alt.Tooltip("Bluebikes:Q", title="Bluebikes (share of trips)", format=".1%"),
              alt.Tooltip("T:Q", title="T (share of entries)", format=".1%")],
 ).add_params(hover)
